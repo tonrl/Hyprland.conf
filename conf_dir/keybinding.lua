@@ -70,6 +70,19 @@ hl.bind(mainMod .. " + SHIFT + l", hl.dsp.window.swap({ direction = "r"}))
 hl.bind("CTRL + SHIFT + H", hl.dsp.group.prev())
 hl.bind("CTRL + SHIFT + L", hl.dsp.group.next())
 
+--- Move inside groups
+hl.bind(mainMod.. "+ B", hl.dsp.submap("moveingroup"))
+
+hl.define_submap("moveingroup", function()
+        hl.bind("CTRL + SHIFT + L", hl.dsp.group.move_window({ forward = true}))
+        hl.bind(mainMod .. " + L", hl.dsp.group.move_window({ forward = true}))
+        hl.bind("CTRL + SHIFT + H", hl.dsp.group.move_window({ forward = false}))
+        hl.bind(mainMod .. " + H", hl.dsp.group.move_window({ forward = false}))
+
+        hl.bind("escape", hl.dsp.submap("reset"))
+        -- hl.bind("catchall", hl.dsp.submap("reset"), { non_consuming = true })
+end)
+
 -- To switch between windows in a floating workspace:
 hl.bind(mainMod .. " + Tab", function()
         hl.dispatch(hl.dsp.window.cycle_next())    -- Change focus to another window
@@ -173,6 +186,6 @@ hl.bind("XF86WLAN", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/wifi.sh"))
 
 -- grayscale --
 -- hl.bind("XF86Display", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/conf_dir/shader.d/grayscale.glsl"))
-hl.bind("XF86Display", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screen_shader.sh on"))
+hl.bind("XF86Display", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screen_shader.sh toggle"))
 
 

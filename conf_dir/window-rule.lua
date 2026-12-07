@@ -54,6 +54,19 @@ hl.window_rule({
 })
 
 hl.window_rule({
+        name = "group_set_mail popup",
+        group = "barred",
+	float = true,
+        workspace = "special:magic",
+        match = {
+                tag = "email",
+                title = ""
+        }
+})
+
+
+
+hl.window_rule({
         name = "group_barred",
         -- group = "barred",
         match = {
@@ -83,6 +96,16 @@ hl.window_rule({
                 tag = "finance"
         }
 })
+
+hl.window_rule({
+        workspace = 3,
+        opaque = true,
+        group = "barred",
+        match = {
+                tag = "game"
+        }
+})
+
 
 ------------------------------
 -- Rule for floating window --

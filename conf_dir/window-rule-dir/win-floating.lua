@@ -30,7 +30,8 @@ hl.window_rule({
 hl.window_rule({
         name = "Web Info config",
         match = {
-                title = " Page Info.*"
+                title = "",
+                class = "firefox"
         },
         group = "barred",
         tag = "+NEW",
@@ -130,6 +131,7 @@ hl.window_rule({
         opaque = true,
         group = "barred",
         animation = "slide",
+	float = true,
 })
 
 -- Manage Cookies and Site Data popup

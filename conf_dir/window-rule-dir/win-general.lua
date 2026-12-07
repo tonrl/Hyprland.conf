@@ -8,6 +8,7 @@ local window_rules = {
         { type = "class", tag = "+noGroup",  targets = { "firefox", "firefoxnightly", "chromium", "Firefox Beta", "gnucash" } },
         { type = "class", tag = "+email",    targets = { "org.mozilla.Thunderbird", "eu.betterbird.Betterbird" } },
         { type = "class", tag = "+finance",  targets = { "gnucash" } },
+        { type = "class", tag = "+game",  targets = { "steam" } },
         { type = "class", tag = "+Opaque",   targets = { "gnucash" } },
         { type = "class", tag = "+Audio_ctl",targets = { "com.saivert.pwvucontrol", "com.github.wwmm.easyeffects", "org.kde.easyeffects", "io.github.kaii_lb.Overskride" } },
         { type = "class", tag = "+NetWork",  targets = { "nm-connection-editor", "nm-applet" } },

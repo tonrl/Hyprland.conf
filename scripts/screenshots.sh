@@ -4,7 +4,6 @@ set -euo pipefail
 icon_base="/usr/share/icons/Papirus-Dark/32x32/"
 icon_pic="$icon_base/apps/lximage.svg" 
 icon_err="$icon_base/categories/system-error.svg" 
-expireTime=1500
 
 if pgrep -x slurp > /dev/null; then
         notify-send -a "Screenshot" -i "$icon_err" -r "11111" -u low "EROOR" "ERROR" -t 1000
@@ -32,9 +31,31 @@ send_notification() {
                         icon="$icon_err"
                         ;;
         esac
-        notification_id=$(date +%s)
-        notify-send -a "Screenshot" -i "$icon" -r "$notification_id" -u low "Screenshot" "$message" -t $expireTime
         paplay ~/.local/share/sounds/win-sounds/'Windows XP Default.mp3' &
+        notification_id=$(date +%s)
+
+        local expireTime=2500
+
+        local action
+        action=$(notify-send \
+            -a "Screenshot" \
+            -i "$icon" \
+            -r "$notification_id" \
+            -u low \
+            "Screenshot" \
+            "$message" \
+            -t "$expireTime" \
+            --action="see=See Photo" \
+            --action="close=Close")
+
+        case "$action" in
+                see)
+                        flatpak run org.gnome.Loupe "$filename" &
+                        ;;
+                close|*)
+                        ;;
+        esac
+
 }
 
 generate_filename() {

@@ -110,7 +110,6 @@ hl.config({
     -- },
     master = {
             orientation = "right",
-            special_scale_factor = 0.98,
             new_status = "inherit",
             mfact = 0.6,
             new_on_active = "",
@@ -118,13 +117,15 @@ hl.config({
             focus_master_on_close = true
     },
     scrolling = {
-            direction = "left",
+	    fullscreen_on_one_column = true,
+	    column_width = 0.5,
+            direction = "right",
             follow_focus = true,
     },
     misc = {
             force_default_wallpaper = 0, -- Set to 0 or 1 to disable the anime mascot wallpapers
             disable_hyprland_logo = true,
-            font_family = "JetBrainsMonoNerdFont",
+            font_family = "JetBrains Mono NerdFont",
             -- vfr = true, -- FIX:
             vrr = 2,
             disable_autoreload = true,
